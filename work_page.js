@@ -221,7 +221,7 @@ function getWorkId() {
 }
 
 function getUpdated() {
-  const downloadButton = document.querySelector("li.download a[href*='.pdf?updated_at=']");
+  const downloadButton = document.querySelector("li.download a[href*='.html?updated_at=']");
   if (downloadButton === null) {
     return 0;
   }
