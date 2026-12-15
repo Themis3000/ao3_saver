@@ -26,7 +26,7 @@ browser.storage.local.get("settings", results => {
     do_settings_update = true;
   }
   if (settings["serverAddress"] === undefined) {
-    settings["serverAddress"] = "https://ao3saver.com";
+    settings["serverAddress"] = "https://fanficsaver.com";
     do_settings_update = true;
   }
   if (settings["disableLimit"] === undefined) {
@@ -110,7 +110,7 @@ function archive(workId, updated) {
     if (!response.ok) {
       //Record work details, but set updated time to -1 so archive will be retried later
       console.log("archive unsuccessful");
-      displayArchiveStatus("❌ unsuccessful. The server may be down or unable to reach ao3. If this continues please contact mail@ao3saver.com");
+      displayArchiveStatus("❌ unsuccessful. The server may be down or unable to reach ao3. If this continues please contact mail@fanficsaver.com");
       const objectStore = {};
       objectStore[`work_${workId}`] = {
         "updated": -1,
@@ -190,7 +190,7 @@ function archive(workId, updated) {
 
   }).catch((err) => {
     console.log(err);
-    displayArchiveStatus("❌ unsuccessful. A network error has occurred (are you offline?). If this continues please contact mail@ao3saver.com");
+    displayArchiveStatus("❌ unsuccessful. A network error has occurred (are you offline?). If this continues please contact mail@fanficsaver.com");
   });
 }
 
@@ -198,7 +198,7 @@ function insertFindButtons() {
   const workId = getWorkId();
   const main = document.querySelector("#main");
   const container = document.createElement("div");
-  const ao3Saver = createButton("Check on ao3 saver", `${settings["serverAddress"]}/works/${workId}`);
+  const ao3Saver = createButton("Check on fanficsaver", `${settings["serverAddress"]}/works/${workId}`);
   const archivePdf = createButton("Check for pdf on archive.org", `https://web.archive.org/web/*/https://archiveofourown.org/downloads/${workId}/*`);
   const archive = createButton("Check on archive.org", `https://web.archive.org/web/*/https://archiveofourown.org/works/${workId}/*`);
   container.appendChild(ao3Saver);
