@@ -25,7 +25,7 @@ browser.storage.local.get("settings", results => {
     settings["displayLimit"] = 100;
     do_settings_update = true;
   }
-  if (settings["serverAddress"] === undefined) {
+  if (settings["serverAddress"] === undefined || settings["serverAddress"] === "https://ao3saver.com") {
     settings["serverAddress"] = "https://fanficsaver.com";
     do_settings_update = true;
   }
