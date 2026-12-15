@@ -47,6 +47,10 @@ browser.storage.local.get("settings", results => {
     } else if (isHidden()) {
       console.log("Work is hidden: did not archive");
       insertFindButtons();
+    } else if (isRestricted()) {
+      console.log("Work is restricted: did not archive");
+      buildArchiveStatus();
+      displayArchiveStatus("❌ Did not archive, this work is restricted to signed in users.");
     } else {
       buildArchiveStatus();
       const workId = getWorkId();
@@ -110,7 +114,9 @@ function archive(workId, updated) {
     if (!response.ok) {
       //Record work details, but set updated time to -1 so archive will be retried later
       console.log("archive unsuccessful");
-      displayArchiveStatus("❌ unsuccessful. The server may be down or unable to reach ao3. If this continues please contact mail@fanficsaver.com");
+      const resData = await response.json();
+      const message = "detail" in resData ? resData.detail : "An unknown error has occurred. If this continues contact mail@fanficsaver.com";
+      displayArchiveStatus(`❌ Unsuccessful. ${message}`);
       const objectStore = {};
       objectStore[`work_${workId}`] = {
         "updated": -1,
@@ -262,6 +268,10 @@ function isWarning() {
 
 function isHidden() {
   return document.querySelector("p.notice > a[href='/collections/cog_Private']") !== null;
+}
+
+function isRestricted() {
+  return document.querySelector("img[title=Restricted]") !== null;
 }
 
 //https://stackoverflow.com/a/8809472/5813879
